@@ -17,4 +17,8 @@ RUN apt install -y \
 	gdb \
 	valgrind
 
-WORKDIR /workspace/pipex
+RUN apt install -y \
+	python3-pip && \
+	python3 -m pip install -U norminette --break-system-packages
+
+WORKDIR /workspaces/pipex
