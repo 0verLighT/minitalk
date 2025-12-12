@@ -9,7 +9,8 @@ RUN apt update && \
 	curl \
 	bat \
 	vim \
-	btop
+	btop \
+	fish
 # C tools
 RUN apt install -y \
 	build-essential \
@@ -21,4 +22,4 @@ RUN apt install -y \
 	python3-pip && \
 	python3 -m pip install -U norminette --break-system-packages
 
-WORKDIR /workspaces/pipex
+WORKDIR /workspaces/minitalk
