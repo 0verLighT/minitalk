@@ -6,11 +6,55 @@
 /*   By: amartel <amartel@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 15:11:53 by amartel           #+#    #+#             */
-/*   Updated: 2025/12/12 15:26:53 by amartel          ###   ########.fr       */
+/*   Updated: 2025/12/13 00:05:46by amartel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	main(void)
+#include "minitalk.h"
+
+volatile sig_atomic_t g_server_ready = 0;
+
+void sig_server(int sig)
 {
+	(void)sig;
+	g_server_ready = 1;
+}
+
+void	convert_bin(char *s, pid_t server)
+{
+	size_t	i;
+	size_t	j;
+
+	i = 0;
+	j = 8;
+	signal(SIGUSR1, sig_server);
+	while (s[i])
+	{
+		while (j-- > 0)
+		{
+			g_server_ready = 0;
+			if (s[i] & (1 << j)) 
+				kill(server, SIGUSR2);
+			else
+				kill(server, SIGUSR1);
+			while (g_server_ready == 0)
+				pause();
+		}
+		j = 8;
+		++i;
+	}
+}
+
+int	main(int ac, char **av)
+{
+	pid_t	server;
+	
+	if (ac != 3)
+	{
+		write(1, "./client <PID_SERVER> <string to send>\n", 40);
+		return (-1);
+	}
+	server = ft_atoi(av[1], "0123456789");
+	convert_bin(av[2], server);
 	return (0);
 }

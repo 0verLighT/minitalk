@@ -5,6 +5,7 @@ NAME_SERVER = server
 NAME_CLIENT = client
 CLIENT_DIR=src/client/
 SERVER_DIR=src/server/
+INCLUDE= -Iincludes
 
 CLIENT_FILES = \
 	main.c

@@ -9,6 +9,15 @@ This project has been created as part of the 42 curriculum by amartel.
 ## Client
 
 ## Server
+print pid of prgram 
+why not protect putnbr with int max ? 
+
+with linux pid can't reach int max if you run that command
+```sh
+cat /proc/sys/kernel/pid_max
+```
+
+normaly isn't upper than 99999 so you don't need to protect.
 
 ## Devcontainer
 
@@ -26,3 +35,6 @@ I use docker for code everywhere. (e.g Macos, every linux distro...)
 | Libft authorized | yes |
 | Description | see Description section |
 
+# Resources
+
+- [OpenClassroom (french)](https://openclassrooms.com/forum/sujet/signaux-sigusr1-et-sigusr2-64553)
