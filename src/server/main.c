@@ -6,13 +6,16 @@
 /*   By: amartel <amartel@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 15:11:55 by amartel           #+#    #+#             */
-/*   Updated: 2025/12/13 01:25:13 by amartel          ###   ########.fr       */
+/*   Updated: 2025/12/13 19:23:13by amartel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+# ifndef _POSIX_C_SOURCE
+#  define _POSIX_C_SOURCE 199309L
+# endif
 #include "minitalk.h"
 
-void	putnbr(pid_t n, int fd)
+static void	putnbr(pid_t n, int fd)
 {
 	char	digit;
 
@@ -27,19 +30,47 @@ void	putnbr(pid_t n, int fd)
 		write(fd, &digit, 1);
 	}
 }
+char	*ft_strjoin(char *s1, char s2)
+{
+	char	*new_str;
+	size_t	i;
+
+	if (!s1 || !s2)
+		return (NULL);
+	new_str = malloc(sizeof(char) * (ft_strlen(s1) + 1 + 1));
+	if (!new_str)
+		return (NULL);
+	i = 0;
+	while (*s1)
+		new_str[i++] = *s1++;
+	new_str[i++] = s2;
+	return (new_str);
+}
+
 void	display(int sig, siginfo_t *info, void *context)
 {
-	static int	i;
-
-	i = 0;
+	static int				i = 0;
+	static unsigned char	c = 0;
+	static char 			*s = "";
+	
 	(void)context;
-	(void)i;
-	if (sig == SIGUSR1)
-		write(1, "0", 1);
-	else
-		write(1, "1", 1);
+	if (sig == SIGUSR2)
+		c |= (1 << (7 - i));
+	++i;
+	if (i == 8)
+	{
+		s = ft_strjoin(s, c);
+		i = 0;
+		c = 0;
+	}
+	if (c == '\0')
+	{
+		write(1, s, ft_strlen(s));
+		s = "";
+	}
 	kill(info->si_pid, SIGUSR1);
 }
+
 int	main(void)
 {
 	struct sigaction	sa;

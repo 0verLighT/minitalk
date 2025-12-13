@@ -33,7 +33,7 @@ void	convert_bin(char *s, pid_t server)
 		while (j-- > 0)
 		{
 			g_server_ready = 0;
-			if (s[i] & (1 << j)) 
+			if (s[i] & (1 << j))
 				kill(server, SIGUSR2);
 			else
 				kill(server, SIGUSR1);
@@ -45,6 +45,21 @@ void	convert_bin(char *s, pid_t server)
 	}
 }
 
+static int	ft_isdigit(const char *s)
+{
+	size_t	i;
+
+	i = 0;
+	while (s[i])
+	{
+		if (s[i] >= '0' && s[i] <= '9')
+			++i;
+		else
+			return (1);
+	}
+	return (0);
+}
+
 int	main(int ac, char **av)
 {
 	pid_t	server;
@@ -54,7 +69,13 @@ int	main(int ac, char **av)
 		write(1, "./client <PID_SERVER> <string to send>\n", 40);
 		return (-1);
 	}
-	server = ft_atoi(av[1], "0123456789");
+	if (ft_isdigit(av[1]) == 1 || ft_atoi_base(av[1], "0123456789") <= 0)
+	{
+		write(1, "pid Error\n", 11);
+		return (-1);
+	}
+	server = ft_atoi_base(av[1], "0123456789");
 	convert_bin(av[2], server);
+	convert_bin("\n\0", server);
 	return (0);
 }
