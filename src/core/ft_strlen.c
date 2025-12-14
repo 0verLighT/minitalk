@@ -6,7 +6,7 @@
 /*   By: amartel <amartel@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 01:21:18 by amartel           #+#    #+#             */
-/*   Updated: 2025/12/13 01:40:23 by amartel          ###   ########.fr       */
+/*   Updated: 2025/12/14 14:55:56 by amartel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,6 @@ size_t ft_strlen(char *s)
 	if (!s)
 		return (i);
 	while (s[i])
-		i++;
+		++i;
 	return (i);
 }

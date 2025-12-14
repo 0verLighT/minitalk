@@ -17,7 +17,8 @@ SERVER_FILES = \
 	main.c
 CORE_FILES = \
 	ft_atoi_base.c \
-	ft_strlen.c
+	ft_strlen.c \
+	ft_strdup.c
 
 CLIENT_FILES_BONUS = \
 	bonus.c

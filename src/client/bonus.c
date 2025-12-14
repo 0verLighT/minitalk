@@ -6,7 +6,7 @@
 /*   By: amartel <amartel@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 21:36:31 by amartel           #+#    #+#             */
-/*   Updated: 2025/12/13 23:45:18 by amartel          ###   ########.fr       */
+/*   Updated: 2025/12/14 16:03:04 by amartel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,28 +23,33 @@ void sig_server(int sig)
 		write(1, "The message was send to the server !\n", 38);
 }
 
+void	send_char(unsigned char c, pid_t server)
+{
+	size_t	j;
+
+	j = 8;
+	while (j-- > 0)
+	{
+		g_server_ready = 0;
+		if ((c >> j) & 1) 
+			kill(server, SIGUSR2);
+		else
+			kill(server, SIGUSR1);
+		while (g_server_ready == 0)
+			pause();
+	}
+}
+
 void	convert_bin(char *s, pid_t server)
 {
 	size_t	i;
-	size_t	j;
 
 	i = 0;
-	j = 8;
 	signal(SIGUSR1, sig_server);
 	signal(SIGUSR2, sig_server);
 	while (s[i])
 	{
-		while (j-- > 0)
-		{
-			g_server_ready = 0;
-			if (s[i] & (1 << j))
-				kill(server, SIGUSR2);
-			else
-				kill(server, SIGUSR1);
-			while (g_server_ready == 0)
-				pause();
-		}
-		j = 8;
+		send_char(s[i], server);
 		++i;
 	}
 }
@@ -80,6 +85,6 @@ int	main(int ac, char **av)
 	}
 	server = ft_atoi_base(av[1], "0123456789");
 	convert_bin(av[2], server);
-	convert_bin("\n\0", server);
+	send_char('\0', server);
 	return (0);
 }

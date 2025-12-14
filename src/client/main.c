@@ -20,27 +20,32 @@ void sig_server(int sig)
 	g_server_ready = 1;
 }
 
+void	send_char(unsigned char c, pid_t server)
+{
+	size_t	j;
+
+	j = 8;
+	while (j-- > 0)
+	{
+		g_server_ready = 0;
+		if ((c >> j) & 1) 
+			kill(server, SIGUSR2);
+		else
+			kill(server, SIGUSR1);
+		while (g_server_ready == 0)
+			pause();
+	}
+}
+
 void	convert_bin(char *s, pid_t server)
 {
 	size_t	i;
-	size_t	j;
 
 	i = 0;
-	j = 8;
 	signal(SIGUSR1, sig_server);
 	while (s[i])
 	{
-		while (j-- > 0)
-		{
-			g_server_ready = 0;
-			if (s[i] & (1 << j))
-				kill(server, SIGUSR2);
-			else
-				kill(server, SIGUSR1);
-			while (g_server_ready == 0)
-				pause();
-		}
-		j = 8;
+		send_char(s[i], server);
 		++i;
 	}
 }
@@ -76,6 +81,6 @@ int	main(int ac, char **av)
 	}
 	server = ft_atoi_base(av[1], "0123456789");
 	convert_bin(av[2], server);
-	convert_bin("\n\0", server);
+	send_char('\0', server);
 	return (0);
 }
