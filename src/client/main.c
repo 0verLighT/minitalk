@@ -6,21 +6,21 @@
 /*   By: amartel <amartel@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 15:11:53 by amartel           #+#    #+#             */
-/*   Updated: 2025/12/13 00:05:46by amartel          ###   ########.fr       */
+/*   Updated: 2025/12/14 21:07:43 by amartel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minitalk.h"
 
-volatile sig_atomic_t g_server_ready = 0;
+volatile sig_atomic_t	g_server_ready = 0;
 
-void sig_server(int sig)
+static void	sig_server(int sig)
 {
 	(void)sig;
 	g_server_ready = 1;
 }
 
-void	send_char(unsigned char c, pid_t server)
+static void	send_char(unsigned char c, pid_t server)
 {
 	size_t	j;
 
@@ -28,7 +28,7 @@ void	send_char(unsigned char c, pid_t server)
 	while (j-- > 0)
 	{
 		g_server_ready = 0;
-		if ((c >> j) & 1) 
+		if ((c >> j) & 1)
 			kill(server, SIGUSR2);
 		else
 			kill(server, SIGUSR1);
@@ -37,7 +37,7 @@ void	send_char(unsigned char c, pid_t server)
 	}
 }
 
-void	convert_bin(char *s, pid_t server)
+static void	convert_bin(char *s, pid_t server)
 {
 	size_t	i;
 
@@ -68,7 +68,7 @@ static int	ft_isdigit(const char *s)
 int	main(int ac, char **av)
 {
 	pid_t	server;
-	
+
 	if (ac != 3)
 	{
 		write(1, "./client <PID_SERVER> <string to send>\n", 40);

@@ -6,14 +6,13 @@
 /*   By: amartel <amartel@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 21:37:23 by amartel           #+#    #+#             */
-/*   Updated: 2025/12/14 16:00:05 by amartel          ###   ########.fr       */
+/*   Updated: 2025/12/14 20:50:38 by amartel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-
-# ifndef _POSIX_C_SOURCE
-#  define _POSIX_C_SOURCE 199309L
-# endif
+#ifndef _POSIX_C_SOURCE
+# define _POSIX_C_SOURCE 199309L
+#endif
 #include "minitalk.h"
 
 static void	putnbr(pid_t n, int fd)
@@ -31,6 +30,7 @@ static void	putnbr(pid_t n, int fd)
 		write(fd, &digit, 1);
 	}
 }
+
 char	*ft_strjoin(char *s1, char s2)
 {
 	char	*new_str;
@@ -58,35 +58,42 @@ char	*ft_strjoin(char *s1, char s2)
 	return (new_str);
 }
 
+static char	*print_or_strjoin(char c, char *s, siginfo_t *info)
+{
+	char	*temp;
+
+	if (c == '\0')
+	{
+		write(1, s, ft_strlen(s));
+		write(1, "\n", 1);
+		free(s);
+		s = NULL;
+		kill(info->si_pid, SIGUSR2);
+	}
+	else
+	{
+		temp = s;
+		s = ft_strjoin(s, c);
+		free(temp);
+	}
+	return (s);
+}
+
 void	display(int sig, siginfo_t *info, void *context)
 {
 	static int				i = 0;
 	static unsigned char	c = 0;
-	static char 			*s = NULL;
-	char *temp;
-	
+	static char				*s = NULL;
+
 	(void)context;
 	if (!s)
 		s = ft_strdup("");
 	if (sig == SIGUSR2)
 		c |= (1 << (7 - i));
 	++i;
-	if (i == 8) 
+	if (i == 8)
 	{
-		if (c == '\0')
-		{
-			write(1, s, ft_strlen(s));
-			write(1, "\n", 1);
-			free(s);
-			s = NULL;
-			kill(info->si_pid, SIGUSR2);
-		}
-		else
-		{
-			temp = s;
-			s = ft_strjoin(s, c);
-			free(temp);
-		}
+		s = print_or_strjoin(c, s, info);
 		i = 0;
 		c = 0;
 	}
@@ -96,7 +103,7 @@ void	display(int sig, siginfo_t *info, void *context)
 int	main(void)
 {
 	struct sigaction	sa;
-	pid_t	id;
+	pid_t				id;
 
 	id = getpid();
 	putnbr(id, 1);

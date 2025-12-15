@@ -6,16 +6,15 @@
 /*   By: amartel <amartel@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 21:36:31 by amartel           #+#    #+#             */
-/*   Updated: 2025/12/14 16:03:04 by amartel          ###   ########.fr       */
+/*   Updated: 2025/12/14 21:10:00 by amartel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-
 #include "minitalk.h"
 
-volatile sig_atomic_t g_server_ready = 0;
+volatile sig_atomic_t	g_server_ready = 0;
 
-void sig_server(int sig)
+static void	sig_server(int sig)
 {
 	if (sig == SIGUSR1)
 		g_server_ready = 1;
@@ -23,7 +22,7 @@ void sig_server(int sig)
 		write(1, "The message was send to the server !\n", 38);
 }
 
-void	send_char(unsigned char c, pid_t server)
+static void	send_char(unsigned char c, pid_t server)
 {
 	size_t	j;
 
@@ -31,7 +30,7 @@ void	send_char(unsigned char c, pid_t server)
 	while (j-- > 0)
 	{
 		g_server_ready = 0;
-		if ((c >> j) & 1) 
+		if ((c >> j) & 1)
 			kill(server, SIGUSR2);
 		else
 			kill(server, SIGUSR1);
@@ -40,7 +39,7 @@ void	send_char(unsigned char c, pid_t server)
 	}
 }
 
-void	convert_bin(char *s, pid_t server)
+static void	convert_bin(char *s, pid_t server)
 {
 	size_t	i;
 
@@ -72,7 +71,7 @@ static int	ft_isdigit(const char *s)
 int	main(int ac, char **av)
 {
 	pid_t	server;
-	
+
 	if (ac != 3)
 	{
 		write(1, "./client <PID_SERVER> <string to send>\n", 40);

@@ -6,7 +6,7 @@
 /*   By: amartel <amartel@student.42angouleme.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 01:06:19 by amartel           #+#    #+#             */
-/*   Updated: 2025/12/13 01:40:12 by amartel          ###   ########.fr       */
+/*   Updated: 2025/12/14 20:43:32 by amartel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ int	ft_atoi_base(const char *nptr, char *base)
 	int	i;
 	int	sign;
 	int	value;
-	
+
 	nb = 0;
 	i = 0;
 	sign = 1;
