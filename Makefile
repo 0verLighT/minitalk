@@ -79,4 +79,4 @@ re: fclean all
 
 bonus: $(NAME_CLIENT_BONUS) $(NAME_SERVER_BONUS)
 
-.PHONY: all, re, clean, fclean, bonus
+.PHONY: all re clean fclean bonus
